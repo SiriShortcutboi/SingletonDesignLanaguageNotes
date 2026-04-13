@@ -1,5 +1,6 @@
 ﻿using System;
-					
+using System.Data.Common;
+
 public class Program
 {
 	public static void Main()
@@ -8,28 +9,45 @@ public class Program
         //Singleton - only one instance of the class
         //Manager, gamemanager, logger, email system, Main
         // 
-
+    
+    var animal = AnimalFactory.GetAnimal("dog");
+    animal.Speak();
 
 	}
 }
 
-public class GameManager // SingletonClas
+public class AnimalFactory
 {
-    private static GameManager _instance; 
-
-    private GameManager() {}
-
-    public static GameManager Instance
+    public interface IAnimal GetAnimal (string species) 
+    // is this part backwards and without a :colon: ???
     {
-        get
+        if(species == "dog")
         {
-            if(_instance == null);
-            {
-                Instance instance = new _instance; //slightly broken line
-            }
-            return _instance;
+            return new Dog();
         }
-    }
-    
+        else if (species == "cat")
+        {
+            return new Cat();
+        }
 
+        throw new ArgumentException("Invalid type");
+    }
+
+}
+public interface IAnimal
+{
+    public void Speak();
+}
+public class Dog: IAnimal
+{
+    public void Speak() => Console.WriteLine("woof");
+
+    //public void Speak() //this is a more^ fleshed out way to write this same expression bodied method
+    //{
+    //    Console.Writeline("Woof");
+    //}
+}
+public class Cat : IAnimal
+{
+    public void Speak() => Console.WriteLine("meow");
 }

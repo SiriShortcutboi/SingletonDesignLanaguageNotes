@@ -18,7 +18,7 @@ public class Program
 
 public class AnimalFactory
 {
-    public interface IAnimal GetAnimal (string species) 
+    public IAnimal GetAnimal (string species) 
     // is this part backwards and without a :colon: ???
     {
         if(species == "dog")
